@@ -1,3 +1,6 @@
+import React from 'react' // Add this line
+import { useState } from 'react';
+import LoadingSpinner from './Spinner';
 // import React from "react";
 
 const LoginForm = ({ onLogin, onClose }) => {

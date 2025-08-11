@@ -1,4 +1,8 @@
-// import React from "react";
+import React from "react";
+import { useState } from 'react';
+import LoadingSpinner from './Spinner';
+import { Heart } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const ProductCard = ({ product, onClick }) => {
     const [isLiked, setIsLiked] = useState(false);

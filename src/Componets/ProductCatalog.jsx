@@ -1,3 +1,10 @@
+import React from 'react' // Add this line
+import { useState, useEffect } from 'react';
+import LoadingSpinner from './Spinner';
+import ErrorMessage from './ErrorMessage';
+import { Filter } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import ProductCard from './ProductCard';
 const ProductCatalog = ({ products, loading, error, onProductClick, onRetry }) => {
     const [sortBy, setSortBy] = useState('default');
     const [filterBy, setFilterBy] = useState('all');

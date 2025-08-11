@@ -1,4 +1,5 @@
-import {useState, useEffect} from 'react';
+import React from 'react' // Add this line
+import { useState, useEffect } from 'react';
 import { Search, ShoppingBag, Menu, X, ChevronDown, Filter, Star, Heart, ArrowLeft, ArrowRight } from 'lucide-react';
 import LoginForm from "./Componets/LoginForm.jsx";
 import Header from "./Componets/Header.jsx";
@@ -73,68 +74,68 @@ const App = () => {
         setSelectedProduct(null);
     };
 
-return (
-    <div className="app">
-        <Header
-            user={user}
-            onLogin={() => setShowLogin(true)}
-            onLogout={handleLogout}
-            cartCount={cartCount}
-        />
+    return (
+        <div className="app">
+            <Header
+                user={user}
+                onLogin={() => setShowLogin(true)}
+                onLogout={handleLogout}
+                cartCount={cartCount}
+            />
 
-        <main className="main-content">
-            <div className="container">
-                <ProductCatalog
-                    products={products}
-                    loading={loading}
-                    error={error}
-                    onProductClick={setSelectedProduct}
-                    onRetry={fetchProducts}
+            <main className="main-content">
+                <div className="container">
+                    <ProductCatalog
+                        products={products}
+                        loading={loading}
+                        error={error}
+                        onProductClick={setSelectedProduct}
+                        onRetry={fetchProducts}
+                    />
+                </div>
+            </main>
+
+            <footer className="footer">
+                <div className="container">
+                    <div className="footer-content">
+                        <div className="footer-section">
+                            <h3>Stay in the know</h3>
+                            <p>Design amazing digital experiences that create more happy in the world.</p>
+                        </div>
+                        <div className="footer-section">
+                            <h3>Help</h3>
+                            <a href="#">Return policy</a>
+                        </div>
+                        <div className="footer-section">
+                            <h3>Services</h3>
+                            <a href="#">Gift Cards</a>
+                        </div>
+                        <div className="footer-section">
+                            <h3>More</h3>
+                            <a href="#">Contact</a>
+                        </div>
+                    </div>
+                    <div className="footer-bottom">
+                        <p>© 2024 Dors. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+
+            {showLogin && (
+                <LoginForm
+                    onLogin={handleLogin}
+                    onClose={() => setShowLogin(false)}
                 />
-            </div>
-        </main>
+            )}
 
-        <footer className="footer">
-            <div className="container">
-                <div className="footer-content">
-                    <div className="footer-section">
-                        <h3>Stay in the know</h3>
-                        <p>Design amazing digital experiences that create more happy in the world.</p>
-                    </div>
-                    <div className="footer-section">
-                        <h3>Help</h3>
-                        <a href="#">Return policy</a>
-                    </div>
-                    <div className="footer-section">
-                        <h3>Services</h3>
-                        <a href="#">Gift Cards</a>
-                    </div>
-                    <div className="footer-section">
-                        <h3>More</h3>
-                        <a href="#">Contact</a>
-                    </div>
-                </div>
-                <div className="footer-bottom">
-                    <p>© 2024 Dors. All rights reserved.</p>
-                </div>
-            </div>
-        </footer>
-
-        {showLogin && (
-            <LoginForm
-                onLogin={handleLogin}
-                onClose={() => setShowLogin(false)}
-            />
-        )}
-
-        {selectedProduct && (
-            <ProductDetail
-                product={selectedProduct}
-                onClose={() => setSelectedProduct(null)}
-                onAddToCart={handleAddToCart}
-            />
-        )}
-    </div>
-)
+            {selectedProduct && (
+                <ProductDetails
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                    onAddToCart={handleAddToCart}
+                />
+            )}
+        </div>
+    )
 };
 export default App;
