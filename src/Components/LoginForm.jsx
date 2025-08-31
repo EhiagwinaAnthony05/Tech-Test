@@ -1,14 +1,25 @@
-// import React from "react";
+ import React, {useState} from "react";
+ import { X } from "lucide-react";
 
-const LoginForm = ({ onLogin, onClose }) => {
+
+ const Spinner = () => (
+     <div className="loading-spinner">
+         <div className="spinner"></div>
+     </div>
+ );
+
+
+ const LoginForm = ({ onLogin, onClose,  }) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        console.log('Login form submitted');
         setLoading(true);
         setError('');
 
@@ -26,7 +37,17 @@ const LoginForm = ({ onLogin, onClose }) => {
                 throw new Error('Login failed');
             }
 
-            const user = await response.json();
+             // const user = await response.json();
+             // console.log('Login successful:', user);
+
+            // Call the onLogin handler passed from parent
+            // if (typeof onLogin === 'function') {
+            //     onLogin(user);
+            // } else {
+            //     console.error('onLogin is not a function:', onLogin);
+            // }
+
+              const user = await response.json();
             onLogin(user);
         } catch (err) {
             setError('Invalid credentials. Please try again.');
@@ -34,9 +55,28 @@ const LoginForm = ({ onLogin, onClose }) => {
             setLoading(false);
         }
     };
+     //
+     // const handleClose = () => {
+     //     console.log('Login form closing');
+     //     if (typeof onClose === 'function') {
+     //         onClose();
+     //     } else {
+     //         console.error('onClose is not a function:', onClose);
+     //     }
+     // };
+     //
+      const handleOverlayClick = (e) => {
+     //     // Only close if clicking the overlay, not the form itself
+         if (e.target === e.currentTarget) {
+             handleClose();
+          }
+      };
+
 
     return (
-        <div className="modal-overlay" onClick={onClose}>
+        // <div className="modal-overlay" onClick={onClose}>
+            <div className="modal-overlay" onClick={handleOverlayClick}>
+
             <div className="login-form" onClick={e => e.stopPropagation()}>
                 <button className="close-btn" onClick={onClose}>
                     <X size={20} />
@@ -82,7 +122,7 @@ const LoginForm = ({ onLogin, onClose }) => {
                     {error && <div className="error-text">{error}</div>}
 
                     <button type="submit" className="login-btn" disabled={loading}>
-                        {loading ? <LoadingSpinner /> : 'Log in'}
+                        {loading ? <Spinner /> : 'Log in'}
                     </button>
 
                     <a href="#" className="forgot-password">Forgot password?</a>

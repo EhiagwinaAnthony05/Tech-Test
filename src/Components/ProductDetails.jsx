@@ -1,4 +1,6 @@
-// import React from "react";
+import React,{useState} from 'react'
+import { X, Star } from 'lucide-react';
+
 
 const ProductDetail = ({ product, onClose, onAddToCart }) => {
     const [selectedImage, setSelectedImage] = useState(0);

@@ -1,8 +1,19 @@
-// import React from "react";
-import ProductDetail from "./ProductDetails.jsx";
+ import React, {useState} from "react";
+ import { Search, ShoppingBag, Menu, X} from 'lucide-react';
+
+
 
 const Header = ({ user, onLogin, onLogout, cartCount }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+
+
+
+
+
+
+
+
 
     return (
         <header className="header">

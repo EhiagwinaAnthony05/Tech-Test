@@ -1,3 +1,9 @@
+import React, {useState} from 'react'
+import { ChevronDown, Filter} from 'lucide-react';
+import Spinner from "./LoadingSpinner.jsx";
+import ErrorMessage from "./ErrorMessage.jsx";
+import ProductCard from "./ProductCard.jsx";
+
 const ProductCatalog = ({ products, loading, error, onProductClick, onRetry }) => {
     const [sortBy, setSortBy] = useState('default');
     const [filterBy, setFilterBy] = useState('all');
@@ -23,7 +29,7 @@ const ProductCatalog = ({ products, loading, error, onProductClick, onRetry }) =
     if (loading) {
         return (
             <div className="catalog-loading">
-                <LoadingSpinner />
+                <Spinner />
                 <p>Loading products...</p>
             </div>
         );

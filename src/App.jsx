@@ -1,27 +1,32 @@
-import {useState, useEffect} from 'react';
+import React, {useState, useEffect} from 'react'
 import { Search, ShoppingBag, Menu, X, ChevronDown, Filter, Star, Heart, ArrowLeft, ArrowRight } from 'lucide-react';
-import LoginForm from "./Componets/LoginForm.jsx";
-import Header from "./Componets/Header.jsx";
-import ProductCard from "./Componets/ProductCard.jsx";
-import ProductCatalog from "./Componets/ProductCatalog.jsx";
-import ProductDetails from "./Componets/ProductDetails.jsx";
-import Spinner from "./Componets/Spinner.jsx";
-import ErrorMessage from "./Componets/ErrorMessage.jsx";
+import LoginForm from "./Components/LoginForm.jsx";
+import Header from "./Components/Header.jsx";
+import ProductCard from "./Components/ProductCard.jsx";
+import ProductCatalog from "./Components/ProductCatalog.jsx";
+import ProductDetails from "./Components/ProductDetails.jsx";
+import Spinner from "./Components/LoadingSpinner.jsx";
+import ErrorMessage from "./Components/ErrorMessage.jsx";
 import './App.css';
 
 const App = () => {
-    console.log('App started');
-    const [user, setUser] = useState(null);
+
+
     const [products, setProducts] = useState([]);
     const [selectedProduct, setSelectedProduct] = useState(null);
-    const [showLogin, setShowLogin] = useState(false);
-    const [cartCount, setCartCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [user, setUser] = useState(null);
+    const [showLogin, setShowLogin] = useState(false);
+    const [cartCount, setCartCount] = useState(0);
+
+
+
 
     const fetchProducts = async () => {
         setLoading(true);
         setError('');
+        // setShowLogin(true);
 
         try {
             const response = await fetch('https://dummyjson.com/products?limit=20');
@@ -59,8 +64,15 @@ const App = () => {
         fetchProducts();
     }, []);
 
-    const handleLogin = (userData) => {
-        setUser(userData);
+
+
+    const handleAddToCart = () => {
+        setCartCount(cartCount + 1);
+        setSelectedProduct(null);
+    };
+
+    const handleLogin = (loggedInUser) => {
+        setUser(loggedInUser);
         setShowLogin(false);
     };
 
@@ -68,31 +80,31 @@ const App = () => {
         setUser(null);
     };
 
-    const handleAddToCart = () => {
-        setCartCount(cartCount + 1);
-        setSelectedProduct(null);
-    };
 
-return (
-    <div className="app">
-        <Header
-            user={user}
-            onLogin={() => setShowLogin(true)}
-            onLogout={handleLogout}
-            cartCount={cartCount}
-        />
+        return (
+        <div className="app">
+            <Header
+                user={user}
+                onLogin={() => setShowLogin(true)}
+                onLogout={handleLogout}
+                cartCount={cartCount}
 
-        <main className="main-content">
-            <div className="container">
-                <ProductCatalog
-                    products={products}
-                    loading={loading}
-                    error={error}
-                    onProductClick={setSelectedProduct}
-                    onRetry={fetchProducts}
-                />
-            </div>
-        </main>
+
+            />
+
+
+
+            <main className="main-content">
+                <div className="container">
+                    <ProductCatalog
+                        products={products}
+                        loading={loading}
+                        error={error}
+                        onProductClick={setSelectedProduct}
+                        onRetry={fetchProducts}
+                    />
+                </div>
+            </main>
 
         <footer className="footer">
             <div className="container">
@@ -120,21 +132,21 @@ return (
             </div>
         </footer>
 
-        {showLogin && (
-            <LoginForm
-                onLogin={handleLogin}
-                onClose={() => setShowLogin(false)}
-            />
-        )}
+            {showLogin && (
+                <LoginForm
+                    onLogin={handleLogin}
+                    onClose={() => setShowLogin(false)}
+                />
+            )}
 
-        {selectedProduct && (
-            <ProductDetail
-                product={selectedProduct}
-                onClose={() => setSelectedProduct(null)}
-                onAddToCart={handleAddToCart}
-            />
-        )}
-    </div>
-)
+            {selectedProduct && (
+                <ProductDetails
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                    onAddToCart={handleAddToCart}
+                />
+            )}
+        </div>
+        )
 };
 export default App;

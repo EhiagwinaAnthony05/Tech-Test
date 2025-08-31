@@ -1,4 +1,6 @@
-// import React from "react";
+ import React, {useState} from "react";
+ import { Star, Heart} from 'lucide-react';
+ import Spinner from "./LoadingSpinner.jsx";
 
 const ProductCard = ({ product, onClick }) => {
     const [isLiked, setIsLiked] = useState(false);
@@ -7,7 +9,7 @@ const ProductCard = ({ product, onClick }) => {
     return (
         <div className="product-card" onClick={onClick}>
             <div className="product-image">
-                {!imageLoaded && <div className="image-placeholder"><LoadingSpinner /></div>}
+                {!imageLoaded && <div className="image-placeholder"><Spinner /></div>}
                 <img
                     src={product.image}
                     alt={product.title}
